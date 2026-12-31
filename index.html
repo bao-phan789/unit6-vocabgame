@@ -1,0 +1,630 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 6 · Artificial Intelligence</title>
+<style>
+*{box-sizing:border-box}body{--ink:#302856;--lime:#ffc898;margin:0;background:#f3f4ef;color:#192731;font:17px/1.48 system-ui,sans-serif}main{max-width:930px;margin:auto;padding:clamp(10px,3vw,30px)}header,nav,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{margin:0 0 17px;color:var(--ink)}small,.tag,header{font:bold 13px/1.5 monospace;letter-spacing:.07em;text-transform:uppercase}button,input{font:inherit;color:inherit;border:1px solid #bac7ca;background:white;border-radius:12px;padding:12px 17px;min-height:48px;max-width:100%}button{cursor:pointer;font-weight:650}button:hover:not(:disabled){box-shadow:0 0 0 2px var(--ink)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dc7628;outline-offset:3px}button:disabled{cursor:default;opacity:.63}.primary,.hero{background:var(--ink);color:white;border-color:var(--ink)}.hero,article,section{padding:clamp(16px,3.8vw,36px);border-radius:22px;position:relative;overflow:hidden}.hero{padding-right:32%}svg{position:absolute;width:32%;right:0;top:50%;transform:translateY(-50%);color:var(--lime)}.hero small{color:var(--lime)}.hero button{background:var(--lime);color:var(--ink);border:none}.hero button+button{background:transparent;border:1px solid #fff9;color:white}h1,h2,h3{letter-spacing:-.035em;line-height:1.18;margin:13px 0;overflow-wrap:anywhere}h1{font-size:clamp(34px,5vw,55px)}h2{font-size:clamp(23px,3.1vw,31px)}h3{font-size:21px}p{margin:10px 0 19px}.row{display:flex;flex-wrap:wrap;gap:12px}section,article{background:white;border:1px solid #dde1dc;margin:14px 0}article{flex:1 1 195px;padding:20px;margin-bottom:0}article small,.tag{color:var(--ink)}article p{font-size:15px;margin-bottom:4px}footer{font-size:14px;color:#415360;margin:20px 0}progress{width:100%;height:10px;accent-color:var(--ink)}.options{display:grid;gap:10px;margin:22px 0}.option{display:flex;align-items:center;text-align:left;gap:14px;font-weight:500}.option span{background:#eff2f2;border-radius:7px;padding:4px 10px;font-weight:750;color:var(--ink)}.option:disabled{opacity:1}.yes,.no,.info{padding:14px;border-radius:12px;margin:14px 0;overflow-wrap:anywhere}.yes{background:#def5e8;color:#145136}.no{background:#ffebe5;color:#832e1e}.info{background:#eef2f6}.option.yes,.option.no{margin:0}input{width:100%;margin:8px 0}summary{cursor:pointer;color:var(--ink);font-weight:650;padding:9px 0}details,hr{border:0;border-top:1px solid #dfe5e4;margin-top:15px}strong,b{font-weight:750}.pill{background:var(--lime);color:var(--ink);padding:6px 12px;border-radius:10px}blockquote{border-left:4px solid var(--ink);margin:18px 0;padding:6px 16px;font-size:19px}label{display:block}.note{color:#495965;font-size:15px}.big{font-size:46px;color:var(--ink);font-weight:850}section{overflow-wrap:anywhere}@media(max-width:570px){.hero{padding:22px}svg{display:none}.row{gap:8px}article{margin-top:8px;flex-basis:100%}button{padding:10px 13px}}@media print{button,header,footer{display:none}section{break-inside:avoid;overflow:visible}body{font-size:12pt;background:white}}
+</style>
+<main><header><span>◆ &nbsp; Unit 6 &nbsp; / &nbsp; B2–C1</span><span id="clock">SOLO PLAY</span></header><div id="app" tabindex="-1"></div><footer>Individual practice · Scores stay in this tab. Refreshing starts over.</footer></main>
+<script>
+(()=>{
+'use strict';
+const unit=6, bank=[
+ {
+  "term": "academic integrity",
+  "ipa": "/ˌækədemɪk ɪnˈteɡrəti/ · noun",
+  "meaning": "honesty about your own work, the sources you use and the help you receive",
+  "coll": "uphold academic integrity",
+  "example": "To uphold academic integrity, I explained how I used AI to plan my essay.",
+  "vi": "liêm chính học thuật, trung thực trong học tập và nghiên cứu",
+  "q": "Acknowledging every source and declaring AI assistance helps us uphold ___."
+ },
+ {
+  "term": "accountability",
+  "ipa": "/əˌkaʊntəˈbɪlɪti/ · noun",
+  "meaning": "a duty to explain decisions and take responsibility for their effects",
+  "coll": "strengthen accountability",
+  "example": "To strengthen accountability, the school named a teacher to handle appeals.",
+  "vi": "trách nhiệm giải trình, chịu trách nhiệm về quyết định của mình",
+  "q": "To ensure ___, the principal must explain each decision and take responsibility for its consequences."
+ },
+ {
+  "term": "algorithm",
+  "ipa": "/ˈælɡərɪðəm/ · noun",
+  "meaning": "a set of steps a computer follows to solve a problem or make a decision",
+  "coll": "a recommendation algorithm",
+  "example": "The app’s recommendation algorithm suggests songs based on what I play.",
+  "vi": "thuật toán",
+  "q": "The app uses a recommendation ___ to rank videos based on viewing history."
+ },
+ {
+  "term": "algorithmic bias",
+  "ipa": "/ˌælɡəˈrɪðmɪk ˈbaɪəs/ · collocation",
+  "meaning": "a repeated pattern of unfair results that puts certain groups at a disadvantage",
+  "coll": "investigate algorithmic bias",
+  "example": "To investigate algorithmic bias, we compared the app’s scores for different accents.",
+  "vi": "thiên lệch thuật toán, khi hệ thống cho kết quả bất công với một số nhóm",
+  "q": "Consistently lower scores for equally clear regional accents point to possible ___."
+ },
+ {
+  "term": "automate",
+  "ipa": "/ˈɔːtəmeɪt/ · verb",
+  "meaning": "to use technology to carry out a task with little help from a person",
+  "coll": "automate routine tasks",
+  "example": "We can automate routine tasks such as sending library reminders.",
+  "vi": "tự động hóa",
+  "q": "We want to ___ the task of emailing reminders so no one has to send them manually."
+ },
+ {
+  "term": "cross-check",
+  "ipa": "/ˌkrɒs ˈtʃek/ · verb",
+  "meaning": "to compare information with a second source to check its accuracy",
+  "coll": "cross-check a claim against a record",
+  "example": "Cross-check the date against the school calendar.",
+  "vi": "kiểm tra chéo, đối chiếu với nguồn khác",
+  "q": "Before posting the date, ___ it against a second independent source."
+ },
+ {
+  "term": "data privacy",
+  "ipa": "/ˈdeɪtə ˈprɪvəsi/ · noun",
+  "meaning": "control over how personal information is collected, used and shared",
+  "coll": "protect data privacy",
+  "example": "To protect data privacy, we removed names before sharing survey responses.",
+  "vi": "quyền riêng tư đối với dữ liệu cá nhân",
+  "q": "Giving students control over who can access their personal records protects their ___."
+ },
+ {
+  "term": "dataset",
+  "ipa": "/ˈdeɪtəˌset/ · noun",
+  "meaning": "a collection of related examples organised for study or testing",
+  "coll": "compile a dataset",
+  "example": "We compiled a dataset of local weather reports for our geography project.",
+  "vi": "bộ dữ liệu",
+  "q": "Our class combined 400 survey responses into a single ___ for statistical analysis."
+ },
+ {
+  "term": "deepfake",
+  "ipa": "/ˈdiːpfeɪk/ · noun",
+  "meaning": "an AI-generated image, video or recording that convincingly imitates a real person",
+  "coll": "detect a deepfake",
+  "example": "A coach helped us detect a deepfake by sharing the original video.",
+  "vi": "hình ảnh, video hoặc âm thanh giả mạo người thật bằng AI",
+  "q": "The clip looked and sounded like our teacher, but AI had imitated her face and voice. It was a ___."
+ },
+ {
+  "term": "digital footprint",
+  "ipa": "/ˌdɪdʒɪtəl ˈfʊtprɪnt/ · noun",
+  "meaning": "the record your online activities leave behind, including searches and posts",
+  "coll": "leave a digital footprint",
+  "example": "Old public posts are part of your digital footprint.",
+  "vi": "dấu chân số, dấu vết để lại khi hoạt động trên mạng",
+  "q": "Old comments and searches form part of your ___ even after you stop using an app."
+ },
+ {
+  "term": "empirical evidence",
+  "ipa": "/ɪmˈpɪrɪkəl ˈevɪdəns/ · noun",
+  "meaning": "information gathered by observing, measuring or testing something",
+  "coll": "collect empirical evidence",
+  "example": "We collected empirical evidence by counting caption errors in ten videos.",
+  "vi": "bằng chứng thực nghiệm, thu được qua quan sát hoặc đo lường",
+  "q": "To gather ___ rather than rely on opinions, we timed 50 downloads."
+ },
+ {
+  "term": "false positive",
+  "ipa": "/ˌfɔːls ˈpɒzətɪv/ · noun",
+  "meaning": "a result that wrongly reports finding what a test is looking for",
+  "coll": "a false positive in a test",
+  "example": "The detector flagged my own writing as AI-generated. It was a false positive.",
+  "vi": "kết quả dương tính giả, tức là báo có dù thực tế không có",
+  "q": "The detector labelled a human essay as machine-written. This mistaken alert is a ___."
+ },
+ {
+  "term": "generative AI",
+  "ipa": "/ˈdʒenərətɪv ˌeɪ ˈaɪ/ · noun",
+  "meaning": "AI that creates content such as text, pictures or music in response to instructions",
+  "coll": "use generative AI to brainstorm ideas",
+  "example": "We used generative AI to suggest topics for a class debate.",
+  "vi": "AI tạo sinh, trí tuệ nhân tạo có khả năng tạo nội dung mới",
+  "q": "Software that creates original illustrations and poems from instructions is an example of ___."
+ },
+ {
+  "term": "hallucination",
+  "ipa": "/həˌluːsɪˈneɪʃən/ · noun",
+  "meaning": "a detail invented by an AI tool and presented as a fact",
+  "coll": "identify an AI hallucination",
+  "example": "We spotted a hallucination when the app quoted a chapter that did not exist.",
+  "vi": "hiện tượng AI “ảo giác”, bịa ra thông tin rồi trình bày như thật",
+  "q": "The chatbot invented a convincing journal citation. The researcher identified it as an AI ___."
+ },
+ {
+  "term": "human oversight",
+  "ipa": "/ˈhjuːmən ˈəʊvəˌsaɪt/ · collocation",
+  "meaning": "a process in which people check automated decisions and can change them",
+  "coll": "provide human oversight",
+  "example": "Teachers provide human oversight by checking grades and correcting mistakes.",
+  "vi": "sự giám sát của con người",
+  "q": "A teacher reviews automated marks and can overrule them. This is an example of ___."
+ },
+ {
+  "term": "large language model",
+  "ipa": "/lɑːdʒ ˈlæŋɡwɪdʒ ˌmɒdəl/ · noun phrase",
+  "meaning": "an AI model trained on large amounts of text to process and generate language",
+  "coll": "a large language model (LLM)",
+  "example": "We asked a large language model to explain a poem in simpler English.",
+  "vi": "mô hình ngôn ngữ lớn",
+  "q": "A text system trained on billions of words to generate language is called a ___, or LLM."
+ },
+ {
+  "term": "machine learning",
+  "ipa": "/məˈʃiːn ˈlɜːnɪŋ/ · noun",
+  "meaning": "a way of building computer systems that learn patterns from examples",
+  "coll": "use machine learning to classify images",
+  "example": "Our club used machine learning to classify images of recyclable waste.",
+  "vi": "học máy",
+  "q": "Getting software to learn patterns from labelled photos instead of writing a rule for each shape is an example of ___."
+ },
+ {
+  "term": "misinformation",
+  "ipa": "/ˌmɪsɪnfəˈmeɪʃən/ · noun",
+  "meaning": "false or inaccurate information shared as if it were true",
+  "coll": "spread misinformation",
+  "example": "An old exam timetable shared as this year’s can spread misinformation.",
+  "vi": "thông tin sai lệch, không nhất thiết do cố ý",
+  "q": "By accidentally sharing an outdated scholarship deadline as current, I spread ___."
+ },
+ {
+  "term": "mitigate",
+  "ipa": "/ˈmɪtɪɡeɪt/ · verb",
+  "meaning": "to reduce the harm a problem may cause",
+  "coll": "mitigate the risk of something",
+  "example": "A second reader can help mitigate the risk of publishing a false claim.",
+  "vi": "giảm thiểu rủi ro hoặc tác hại",
+  "q": "A backup cannot prevent a laptop failure, but it can ___ the impact of losing files."
+ },
+ {
+  "term": "model output",
+  "ipa": "/ˈmɒdəl ˈaʊtpʊt/ · collocation",
+  "meaning": "a result produced by an AI model, such as a reply, a picture or a score",
+  "coll": "evaluate model output",
+  "example": "To evaluate the model output, we checked each claim against our textbook.",
+  "vi": "đầu ra của mô hình, kết quả do mô hình tạo ra",
+  "q": "We compared the ___ with the original article to check the summary the system produced."
+ },
+ {
+  "term": "obtain informed consent",
+  "ipa": "/ɒbˈteɪn ɪnˈfɔːmd kənˈsent/ · phrase",
+  "meaning": "to get someone’s voluntary agreement after explaining what will happen and what risks are involved",
+  "coll": "obtain informed consent from participants",
+  "example": "To obtain informed consent, we explained the project and asked each student if they wished to join.",
+  "vi": "xin sự đồng ý tự nguyện sau khi đã cung cấp đầy đủ thông tin",
+  "q": "Before recording interviews, we must ___ by explaining the risks and asking each participant to agree freely."
+ },
+ {
+  "term": "opt out of",
+  "ipa": "/ɒpt ˈaʊt əv/ · phrasal verb",
+  "meaning": "to choose to stop or decline participation in an activity",
+  "coll": "opt out of data sharing",
+  "example": "I opted out of sharing my voice recordings.",
+  "vi": "chọn không tham gia hoặc rút khỏi",
+  "q": "Students who prefer to keep their recordings private can ___ voice data sharing."
+ },
+ {
+  "term": "overreliance",
+  "ipa": "/ˌəʊvərɪˈlaɪəns/ · noun",
+  "meaning": "depending so heavily on something that it causes problems",
+  "coll": "overreliance on automated feedback",
+  "example": "Overreliance on spellcheck can make it easy to miss a correctly spelt but unsuitable word.",
+  "vi": "sự phụ thuộc quá mức",
+  "q": "Accepting every suggested edit without checking its meaning shows ___ on automated feedback."
+ },
+ {
+  "term": "prompt",
+  "ipa": "/prɒmpt/ · noun",
+  "meaning": "the question or instruction you give an AI tool to guide its response",
+  "coll": "refine a prompt",
+  "example": "I refined my prompt by asking for a hint instead of the full solution.",
+  "vi": "câu lệnh hoặc yêu cầu gửi cho AI",
+  "q": "To get a shorter reply, I added a word limit to my ___."
+ },
+ {
+  "term": "rule out",
+  "ipa": "/ruːl ˈaʊt/ · phrasal verb",
+  "meaning": "to decide from evidence that an explanation cannot be correct",
+  "coll": "rule out a cause",
+  "example": "We checked the microphone to rule out a fault.",
+  "vi": "loại trừ một khả năng hoặc nguyên nhân",
+  "q": "The speakers work perfectly with another device, so we can ___ a speaker fault."
+ },
+ {
+  "term": "scrutinise",
+  "ipa": "/ˈskruːtənaɪz/ · verb",
+  "meaning": "to examine something closely before deciding whether to trust it",
+  "coll": "scrutinise the evidence",
+  "example": "We scrutinised the evidence behind the claim that the app improved our marks.",
+  "vi": "xem xét kỹ lưỡng, kiểm tra cặn kẽ",
+  "q": "Before trusting the headline, ___ the study’s methods for hidden weaknesses."
+ },
+ {
+  "term": "trade-off",
+  "ipa": "/ˈtreɪd ɒf/ · noun",
+  "meaning": "a situation where gaining one benefit means giving up some of another",
+  "coll": "a trade-off between speed and accuracy",
+  "example": "Live captions involve a trade-off between speed and accuracy.",
+  "vi": "sự đánh đổi giữa hai lợi ích",
+  "q": "Faster captions contain more mistakes. There is a ___ between speed and accuracy."
+ },
+ {
+  "term": "training data",
+  "ipa": "/ˈtreɪnɪŋ ˈdeɪtə/ · collocation",
+  "meaning": "examples a model learns from as it is being developed",
+  "coll": "check the quality of the training data",
+  "example": "The training data contained very few recordings of teenage speakers.",
+  "vi": "dữ liệu huấn luyện mô hình",
+  "q": "The examples a model learns from during development are known as ___."
+ },
+ {
+  "term": "transparency",
+  "ipa": "/trænˈspærənsi/ · noun",
+  "meaning": "openness about how decisions are made and what information is used",
+  "coll": "improve transparency",
+  "example": "To improve transparency, our teacher showed us how the app calculated scores.",
+  "vi": "tính minh bạch, sự công khai rõ ràng",
+  "q": "Publishing the scoring rules so everyone can see how marks are calculated improves ___."
+ },
+ {
+  "term": "unrepresentative sample",
+  "ipa": "/ˌʌnreprɪˈzentətɪv ˈsɑːmpəl/ · noun phrase",
+  "meaning": "a selection that differs in important ways from the wider group it is meant to reflect",
+  "coll": "draw conclusions from an unrepresentative sample",
+  "example": "A survey of club leaders alone would give an unrepresentative sample of our school.",
+  "vi": "mẫu khảo sát không đại diện cho tổng thể",
+  "q": "Polling only the swimming team about sport across the entire school gives us an ___."
+ },
+ {
+  "term": "take it with a pinch of salt",
+  "ipa": "Advanced · Idiom",
+  "meaning": "treat a claim with some scepticism",
+  "coll": "take it with a pinch of salt until verified",
+  "example": "If a chatbot gives an unsourced statistic, you should take it with a pinch of salt until you find reliable evidence.",
+  "vi": "đừng vội tin hoàn toàn, hãy nghe có chọn lọc",
+  "q": "If a chatbot gives an unsourced statistic, you should ___ until you find reliable evidence."
+ },
+ {
+  "term": "read between the lines",
+  "ipa": "Advanced · Idiom",
+  "meaning": "infer what a text implies without stating directly",
+  "coll": "read between the lines of a review",
+  "example": "The bot missed the reviewer’s sarcasm because it could not read between the lines.",
+  "vi": "đọc để hiểu hàm ý, suy ra điều không được nói thẳng",
+  "q": "The bot missed the reviewer’s sarcasm because it could not ___."
+ },
+ {
+  "term": "a double-edged sword",
+  "ipa": "Advanced · Idiom",
+  "meaning": "something that can bring both benefits and harm",
+  "coll": "describe automation as a double-edged sword",
+  "example": "AI writing support is a double-edged sword because it can build confidence but also encourage dependence.",
+  "vi": "con dao hai lưỡi, vừa có lợi vừa có hại",
+  "q": "AI writing support is ___ because it can build confidence but also encourage dependence."
+ },
+ {
+  "term": "scratch the surface",
+  "ipa": "Advanced · Idiom",
+  "meaning": "explore only a small part of a complex subject",
+  "coll": "barely scratch the surface of AI ethics",
+  "example": "A five-minute talk can only scratch the surface of the ethical issues raised by facial recognition.",
+  "vi": "chỉ tìm hiểu sơ qua, chưa đi sâu",
+  "q": "A five-minute talk can only ___ of the ethical issues raised by facial recognition."
+ },
+ {
+  "term": "miss the mark",
+  "ipa": "Advanced · Idiom",
+  "meaning": "fail to achieve the intended result",
+  "coll": "miss the mark completely",
+  "example": "Even fluent translations can miss the mark if they fail to capture the speaker’s humour.",
+  "vi": "không đạt yêu cầu, không đúng ý",
+  "q": "Even fluent translations can ___ if they fail to capture the speaker’s humour."
+ },
+ {
+  "term": "raise a red flag",
+  "ipa": "Advanced · Idiom",
+  "meaning": "give a warning that something may be wrong",
+  "coll": "raise a red flag for a reviewer",
+  "example": "A citation dated five years in the future should raise a red flag for anyone checking the AI summary.",
+  "vi": "làm dấy lên nghi ngờ, báo hiệu điều bất thường",
+  "q": "A citation dated five years in the future should ___ for anyone checking the AI summary."
+ },
+ {
+  "term": "move the goalposts",
+  "ipa": "Advanced · Idiom",
+  "meaning": "change the requirements unfairly after a task has begun",
+  "coll": "move the goalposts during an evaluation",
+  "example": "It would be unfair to move the goalposts by adding a new scoring rule after the models have been tested.",
+  "vi": "thay đổi tiêu chí giữa chừng khiến mục tiêu khó đạt hơn",
+  "q": "It would be unfair to ___ by adding a new scoring rule after the models have been tested."
+ },
+ {
+  "term": "be in the dark",
+  "ipa": "Advanced · Idiom",
+  "meaning": "lack important information about a situation",
+  "coll": "be in the dark about a decision",
+  "example": "Without an explanation, applicants will be in the dark about why the automated system rejected them.",
+  "vi": "không nắm được thông tin, không biết chuyện gì đang diễn ra",
+  "q": "Without an explanation, applicants will ___ about why the automated system rejected them."
+ },
+ {
+  "term": "think outside the box",
+  "ipa": "Advanced · Idiom",
+  "meaning": "look for solutions beyond familiar approaches",
+  "coll": "think outside the box when designing a tool",
+  "example": "The chatbot repeated familiar ideas, so we challenged our team to think outside the box and invent a new approach.",
+  "vi": "suy nghĩ sáng tạo, vượt khỏi lối mòn",
+  "q": "The chatbot repeated familiar ideas, so we challenged our team to ___ and invent a new approach."
+ },
+ {
+  "term": "the tip of the iceberg",
+  "ipa": "Advanced · Idiom",
+  "meaning": "a small visible part of a much larger problem",
+  "coll": "be just the tip of the iceberg",
+  "example": "The three biased replies we found may be only the tip of the iceberg if thousands more remain unexamined.",
+  "vi": "phần nổi của tảng băng chìm",
+  "q": "The three biased replies we found may be only ___ if thousands more remain unexamined."
+ },
+ {
+  "term": "model drift",
+  "ipa": "Advanced · Academic term",
+  "meaning": "a change in a model’s performance as real-world patterns shift over time",
+  "coll": "monitor a system for model drift",
+  "example": "The frozen model became less accurate as student slang evolved. The team investigated model drift.",
+  "vi": "hiện tượng mô hình giảm hiệu quả khi dữ liệu thực tế thay đổi theo thời gian",
+  "q": "The frozen model became less accurate as student slang evolved. The team investigated ___."
+ },
+ {
+  "term": "overfitting",
+  "ipa": "Advanced · Academic term",
+  "meaning": "learning training examples so closely that performance suffers on new data",
+  "coll": "reduce overfitting",
+  "example": "Near-perfect training scores but poor results on fresh examples are a classic sign of overfitting.",
+  "vi": "hiện tượng quá khớp, khi mô hình học quá sát dữ liệu huấn luyện",
+  "q": "Near-perfect training scores but poor results on fresh examples are a classic sign of ___."
+ },
+ {
+  "term": "explainability",
+  "ipa": "Advanced · Academic term",
+  "meaning": "the extent to which people can understand why a model produced a particular result",
+  "coll": "improve model explainability",
+  "example": "Showing which features led to a specific prediction improves the system’s explainability.",
+  "vi": "khả năng giải thích cách mô hình đưa ra kết quả",
+  "q": "Showing which features led to a specific prediction improves the system’s ___."
+ },
+ {
+  "term": "data provenance",
+  "ipa": "Advanced · Academic term",
+  "meaning": "the documented origin and history of data, including changes made to it",
+  "coll": "trace data provenance",
+  "example": "To establish data provenance, we documented who collected each recording and how it was edited.",
+  "vi": "nguồn gốc và quá trình xử lý dữ liệu",
+  "q": "To establish ___, we documented who collected each recording and how it was edited."
+ },
+ {
+  "term": "natural language processing",
+  "ipa": "Advanced · Academic term",
+  "meaning": "the field concerned with how computers analyse and produce human language",
+  "coll": "apply natural language processing to text",
+  "example": "Translation and automatic text summarisation are tasks in the field known as natural language processing, often abbreviated to NLP.",
+  "vi": "xử lý ngôn ngữ tự nhiên",
+  "q": "Translation and automatic text summarisation are tasks in the field known as ___, often abbreviated to NLP."
+ },
+ {
+  "term": "computer vision",
+  "ipa": "Advanced · Academic term",
+  "meaning": "the field that enables computers to interpret images and video",
+  "coll": "use computer vision to inspect crops",
+  "example": "Our camera system uses computer vision to identify damaged leaves in photographs.",
+  "vi": "thị giác máy tính",
+  "q": "Our camera system uses ___ to identify damaged leaves in photographs."
+ },
+ {
+  "term": "supervised learning",
+  "ipa": "Advanced · Academic term",
+  "meaning": "learning a mapping from inputs to known target answers",
+  "coll": "train a classifier through supervised learning",
+  "example": "We gave the model photos paired with the correct species names. This approach is called supervised learning.",
+  "vi": "học có giám sát, sử dụng dữ liệu đã gán nhãn",
+  "q": "We gave the model photos paired with the correct species names. This approach is called ___."
+ },
+ {
+  "term": "unsupervised learning",
+  "ipa": "Advanced · Academic term",
+  "meaning": "discovering patterns in data without supplied target labels",
+  "coll": "use unsupervised learning to find clusters",
+  "example": "The software grouped articles by similarity without receiving any topic labels. This is unsupervised learning.",
+  "vi": "học không giám sát, tự tìm quy luật trong dữ liệu chưa gán nhãn",
+  "q": "The software grouped articles by similarity without receiving any topic labels. This is ___."
+ },
+ {
+  "term": "reproducibility",
+  "ipa": "Advanced · Academic term",
+  "meaning": "the ability to obtain consistent results using the same data and procedures",
+  "coll": "improve the reproducibility of an experiment",
+  "example": "Sharing the code, data and settings so another class can repeat the analysis improves reproducibility.",
+  "vi": "khả năng tái lập kết quả nghiên cứu",
+  "q": "Sharing the code, data and settings so another class can repeat the analysis improves ___."
+ },
+ {
+  "term": "automation bias",
+  "ipa": "Advanced · Academic term",
+  "meaning": "a tendency to favour automated advice even when other evidence contradicts it",
+  "coll": "guard against automation bias",
+  "example": "The teacher trusted the automatic score despite clear evidence of an error. This preference illustrates automation bias.",
+  "vi": "xu hướng quá tin vào kết quả do hệ thống tự động đưa ra",
+  "q": "The teacher trusted the automatic score despite clear evidence of an error. This preference illustrates ___."
+ },
+ {
+  "term": "filter out",
+  "ipa": "Advanced · Phrasal verb",
+  "meaning": "remove unwanted items from a larger collection",
+  "coll": "filter out duplicate records",
+  "example": "Before training, we need to filter out repeated entries so each essay appears once.",
+  "vi": "lọc bỏ",
+  "q": "Before training, we need to ___ repeated entries so each essay appears once."
+ },
+ {
+  "term": "pick up on",
+  "ipa": "Advanced · Phrasal verb",
+  "meaning": "notice a subtle signal or detail",
+  "coll": "pick up on subtle cues",
+  "example": "The transcript was accurate, but the assistant failed to pick up on the irony in my voice.",
+  "vi": "nhận ra những dấu hiệu khó thấy",
+  "q": "The transcript was accurate, but the assistant failed to ___ the irony in my voice."
+ },
+ {
+  "term": "feed into",
+  "ipa": "Advanced · Phrasal verb",
+  "meaning": "supply input to a process or system",
+  "coll": "feed into a prediction model",
+  "example": "The readings from our classroom sensors feed into a model that predicts energy use.",
+  "vi": "đưa vào làm dữ liệu đầu vào cho một hệ thống",
+  "q": "The readings from our classroom sensors ___ a model that predicts energy use."
+ },
+ {
+  "term": "roll out",
+  "ipa": "Advanced · Phrasal verb",
+  "meaning": "introduce a new tool or service to users",
+  "coll": "roll out a new feature",
+  "example": "After testing captions in one class, the school will roll out the feature to all students.",
+  "vi": "triển khai, đưa vào sử dụng trên diện rộng",
+  "q": "After testing captions in one class, the school will ___ the feature to all students."
+ },
+ {
+  "term": "scale up",
+  "ipa": "Advanced · Phrasal verb",
+  "meaning": "increase the size or capacity of an operation",
+  "coll": "scale up computing capacity",
+  "example": "To handle ten times as many requests, the lab must scale up its computing capacity.",
+  "vi": "mở rộng quy mô",
+  "q": "To handle ten times as many requests, the lab must ___ its computing capacity."
+ },
+ {
+  "term": "phase in",
+  "ipa": "Advanced · Phrasal verb",
+  "meaning": "introduce something gradually in planned stages",
+  "coll": "phase in new guidelines",
+  "example": "Rather than change every class at once, we will phase in the AI guidelines over three terms.",
+  "vi": "đưa vào áp dụng từng bước",
+  "q": "Rather than change every class at once, we will ___ the AI guidelines over three terms."
+ },
+ {
+  "term": "narrow down",
+  "ipa": "Advanced · Phrasal verb",
+  "meaning": "reduce a set of possibilities to a smaller number",
+  "coll": "narrow down the options",
+  "example": "We compared cost and accuracy to narrow down the list from twenty tools to three.",
+  "vi": "thu hẹp phạm vi lựa chọn",
+  "q": "We compared cost and accuracy to ___ the list from twenty tools to three."
+ },
+ {
+  "term": "back up",
+  "ipa": "Advanced · Phrasal verb",
+  "meaning": "support a claim with evidence",
+  "coll": "back up a claim with data",
+  "example": "Can you back up the chatbot’s claim with figures from an independent study?",
+  "vi": "củng cố, chứng minh bằng bằng chứng",
+  "q": "Can you ___ the chatbot’s claim with figures from an independent study?"
+ },
+ {
+  "term": "fall back on",
+  "ipa": "Advanced · Phrasal verb",
+  "meaning": "use an alternative when the preferred method fails",
+  "coll": "fall back on manual checks",
+  "example": "If the AI marking tool stops working, teachers can fall back on manual grading.",
+  "vi": "dùng đến phương án dự phòng khi cần",
+  "q": "If the AI marking tool stops working, teachers can ___ manual grading."
+ },
+ {
+  "term": "break down",
+  "ipa": "Advanced · Phrasal verb",
+  "meaning": "divide something complex into smaller parts",
+  "coll": "break down a complex task",
+  "example": "Ask the tutor bot to break down the project into five manageable steps.",
+  "vi": "chia nhỏ vấn đề để dễ hiểu hoặc xử lý",
+  "q": "Ask the tutor bot to ___ the project into five manageable steps."
+ }
+];
+let data=bank.slice(0,30),level='Core';
+const $=id=>document.getElementById(id),app=$('app');
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=x=>x.toLowerCase().replace(/take it with a grain of salt/g,'take it with a pinch of salt').replace(/turnover of staff/g,'staff turnover').trim().replace(/[‐‑–—-]/g,' ').replace(/\s+/g,' ').replace(/[.!?]+$/,'').trim().replace(/\b(labor|scrutinize|short list|data set|tradeoff)\b/g,w=>({'labor':'labour','scrutinize':'scrutinise','short list':'shortlist','data set':'dataset','tradeoff':'trade off'}[w]||w));
+const labels=unit?['Meaning match','Definition detective','In context']:['Build the form','Choose the meaning','Rewrite the message'];
+const guides=unit?['Match English and Vietnamese in both directions.','Identify the term from its English definition.','Complete the situation using the exact expression from your deck.']:['Choose the right tense, aspect and voice.','Compare meanings and decide who does what.','Type a passive or related structure using the cues.'];
+let rounds,r,i,log,deck,idx,flipped,clock,wait,phase,practice,streak,best,marked=new Set();
+function view(h){app.innerHTML=h;app.focus({preventScroll:true});window.scrollTo(0,0)}
+function bind(id,fn){$(id).onclick=fn}
+function home(){
+ clearInterval(clock);clearInterval(wait);$('clock').textContent='SOLO PLAY';
+ view(`<div class="hero"><svg viewBox="0 0 260 285" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2">${Array.from({length:12},(_,j)=>`<rect x="52" y="42" width="156" height="200" rx="34" transform="rotate(${j*10} 130 142)"/>`).join('')}</g><circle cx="130" cy="142" r="56" fill="currentColor"/><path d="M103 144l18 18 37-42" fill="none" stroke="#302856" stroke-width="10" stroke-linecap="round"/></svg><small>60 items &nbsp; / &nbsp; 2 decks</small><h1>Artificial Intelligence</h1><p>Investigate how AI works, check claims and make responsible decisions.</p><label for="level">Choose your deck</label><select id="level" style="width:100%;padding:12px;border-radius:10px;font:inherit;color:var(--ink);background:white"><option value="Core">Core · 30 glossary items</option><option value="Advanced">Advanced · 30 new items</option></select><p style="font-size:15px">The advanced deck includes 10 idioms, 10 academic terms and 10 phrasal verbs.</p><div class="row"><button id="study">Study cards</button><button id="play">Start challenge →</button></div></div>
+ <div class="row">${labels.map((l,j)=>`<article><small>0${j+1} · ${10*(j+1)} points</small><h3>${l}</h3><p>${guides[j]}</p></article>`).join('')}</div>
+ <section><b>How to play</b><p>Try the cards first, then tackle ten questions per round. Earn up to 60 points and build a streak. Hints are free. After each round, review for at least 10 seconds before continuing.</p>
+ <label>Practice timer &nbsp;<select id="limit" style="font:inherit;padding:7px"><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="0">Off</option></select></label><div class="note">You can keep playing when time runs out.</div></section>`);
+ $('level').value=level;
+ $('level').onchange=()=>{level=$('level').value;data=level==='Advanced'?bank.slice(30):bank.slice(0,30);marked.clear()};
+ bind('study',()=>{deck=shuffle(data);idx=0;flipped=false;card()});bind('play',start)
+}
+function facts(x){return `${unit?`<div lang="vi"><b>${x.vi}</b></div><p>${x.ipa}</p><div>${x.meaning}</div><p><b>Word partners</b> · ${x.coll}</p>`:`<b>${x.coll}</b><p>${x.meaning}</p>`}<blockquote>${!unit&&!x.q.includes("___")?x.term:x.example}</blockquote>`}
+function card(){
+ const x=deck[idx];view(`<nav><button id="back">← Menu</button><b>Card ${idx+1} / ${deck.length}</b><button id="mix">Shuffle</button></nav><section><small>${level} · Recall before revealing</small><h1>${unit?x.term:x.topic}</h1>${flipped?facts(x):unit?'Give the Vietnamese meaning and a natural English collocation.':x.q}<p><button class="primary" id="flip">${flipped?'Hide':'Reveal'} answer</button></p><nav><button id="prev">← Previous</button><button id="mark">${marked.has(x)?'★ Saved':'☆ Save'} · ${marked.size}</button><button id="next">Next →</button></nav></section><button id="saved" ${marked.size?'':'disabled'}>Study saved cards</button> <button id="all">All cards</button>`);
+ const move=n=>{idx=(n+deck.length)%deck.length;flipped=false;card()};
+ bind('flip',()=>{flipped=!flipped;card()});bind('back',home);bind('next',()=>move(idx+1));bind('prev',()=>move(idx-1));bind('mark',()=>{marked.has(x)?marked.delete(x):marked.add(x);card()});bind('mix',()=>{deck=shuffle(deck);move(0)});bind('saved',()=>{deck=[...marked];move(0)});bind('all',()=>{deck=data;move(0)})
+}
+function positions(){let a;do{a=shuffle([0,1,2,3,0,1,2,3,...shuffle([0,1,2,3]).slice(0,2)])}while(a.some((v,k)=>v===a[k+1]&&v===a[k+2]));return a}
+function start(){
+ let mins=+$('limit').value;clearInterval(clock);$('clock').textContent='UNTIMED';
+ if(mins){let end=Date.now()+mins*60000;function tick(){let s=Math.max(0,Math.ceil((end-Date.now())/1000));$('clock').textContent=s?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'TIME · KEEP PLAYING';if(!s)clearInterval(clock)}tick();clock=setInterval(tick,500)}
+ log=[];r=i=best=streak=0;practice=false;
+ let pool=shuffle(data);
+ if(level==='Advanced'){
+ const groups=shuffle([0,10,20].map(n=>shuffle(data.slice(n,n+10))));
+ pool=[0,1,2].flatMap(j=>groups.flatMap((g,k)=>g.splice(0,k===j?4:3)));
+ }
+ rounds=labels.map((_,j)=>{let pos=positions();return shuffle(pool.slice(j*10,j*10+10)).map((x,k)=>{
+ let vn=unit&&!j&&k%2===0,field=vn?'vi':'term',key=x[field],q=unit?(j===0?(vn?x.term:x.vi):j===1?x.meaning:x.q):x.q;
+ let opts=[];
+ if(j<2){
+ if(unit){let other=shuffle(data.filter(y=>y!==x)),type=y=>y.ipa.split('·').pop().trim();other.sort((a,b)=>Number(type(b)===type(x))-Number(type(a)===type(x)));opts=other.slice(0,3).map(y=>y[field])}
+ else opts=shuffle(x.opts.slice(1));
+ opts.splice(pos[k],0,key)}
+ return {x,q,key,opts,j,k}
+ })});question()
+}
+const score=()=>log.reduce((s,m)=>s+(m.ok?m.t.j+1:0),0);
+function question(){
+ phase='answer';const t=rounds[r][i],{x,q,key,opts,j}=t;
+ view(`<nav><small>${practice?'Correction round':'Round '+(r+1)+' / 3'} · ${level} · ${labels[j]}</small><b>${score()} / 60 &nbsp; · &nbsp; ${streak} in a row</b></nav><progress value="${i}" max="${rounds[r].length}"></progress><section><div class="line"><span class="tag">Question ${i+1} of ${rounds[r].length}</span><span class="pill">${practice?'Retry':(j+1)+' pt'+(j?'s':'')}</span></div><p class="note">${guides[j]}</p><h2>${q}</h2>
+ ${opts.length?`<div class="options">${opts.map((o,k)=>`<button class="option" data-k="${k}"><span>${'ABCD'[k]}</span>${o}</button>`).join('')}</div>`:`<form><label>Type only the missing words<input maxlength="160" required autocomplete="off" spellcheck="false" id="input"></label><details><summary>Hint</summary>${unit?x.ipa+' · '+x.vi+' · '+key.split(' ').map(w=>w[0]+'…').join(' '):x.hint}</details><p><button class="primary">Check answer</button></p></form>`}<div role="status" id="fb"></div></section>`);
+ document.querySelectorAll('.option').forEach(b=>b.onclick=()=>check(opts[b.dataset.k]));
+ if(!opts.length)document.querySelector('form').onsubmit=e=>{e.preventDefault();check($('input').value.trim())};
+ function check(raw){
+ if(phase!=='answer'||!raw)return;
+ phase='feedback';let ok=norm(raw)===norm(key)||unit&&key==='take initiative'&&norm(raw)==='take the initiative';ok=!!ok;
+ if(!practice){log.push({t,raw,ok});streak=ok?streak+1:0;best=Math.max(best,streak)}else if(ok)t.fixed=true;
+ document.querySelectorAll('section button,section input').forEach(b=>{b.disabled=true;if(b.dataset.k!=null){let v=opts[b.dataset.k];if(v===key)b.classList.add('yes');else if(v===raw)b.classList.add('no')}});
+ $('fb').innerHTML=`<div class="${ok?'yes':'no'}"><b>${ok?'✓ Correct':'✗ Try this'} · ${key}</b> &nbsp; ${practice?'':score()+' / 60'}</div>${unit?'<h3>'+x.term+'</h3>':''}${facts(x)}<button class="primary" id="next">${i+1===rounds[r].length?'Review':'Next question'} →</button>`;
+ bind('next',()=>{if(phase!=='feedback')return;phase='move';if(++i<rounds[r].length)question();else if(practice)finish();else review()});
+ $('fb').scrollIntoView({block:'nearest'})
+ }
+}
+function corrections(rows){return rows.map(({t,raw})=>`<section><small>${labels[t.j]} · Q${t.k+1} ${t.fixed?'· Corrected on retry':''}</small><h3>${t.q}</h3><div class="no">Your answer · ${esc(raw)}</div><div class="yes">Target · ${t.key}</div>${facts(t.x)}</section>`).join('')||'<p>All answers correct.</p>'}
+function review(){
+ phase='review';let rows=log.filter(m=>m.t.j===r),miss=rows.filter(m=>!m.ok);
+ view(`<section><small>Round ${r+1} · ${labels[r]}</small><div class="big">${10-miss.length}/10 correct</div><p>Score so far · ${score()} / 60</p><button class="primary" disabled id="go">Review · 10s</button></section>${corrections(miss)}`);
+ let due=Date.now()+10000;clearInterval(wait);wait=setInterval(()=>{let s=Math.ceil((due-Date.now())/1000);if(s>0){$('go').textContent='Review · '+s+'s';return}clearInterval(wait);$('go').disabled=false;$('go').textContent=r===2?'See results':'Continue →'},200);
+ bind('go',()=>{if(phase!=='review'||$('go').disabled)return;phase='move';if(r===2)finish();else{r++;i=0;question()}})
+}
+function finish(){
+ phase='done';clearInterval(clock);clearInterval(wait);$('clock').textContent='COMPLETE';
+ let miss=log.filter(m=>!m.ok),todo=miss.filter(m=>!m.t.fixed);
+ view(`<section><small>Artificial Intelligence · ${level} · First attempt</small><div class="big">${score()} / 60</div><b>Best streak · ${best} &nbsp; / &nbsp; Corrected on retry · ${miss.length-todo.length}</b>${labels.map((l,j)=>`<p>${l} · ${log.filter(m=>m.t.j===j&&m.ok).length*(j+1)} / ${10*(j+1)}</p>`).join('')}<div class="row"><button class="primary" id="retry" ${todo.length?'':'disabled'}>Retry missed (${todo.length})</button><button id="again">New game</button><button id="print">Print results</button></div></section><h2>Corrections · ${miss.length}</h2>${corrections(miss)}`);
+ bind('print',()=>window.print());bind('again',home);bind('retry',()=>{practice=true;streak=0;r=i=0;rounds=[shuffle(todo.map(m=>m.t))];rounds[0].forEach(t=>t.opts=shuffle(t.opts));$('clock').textContent='PRACTICE';question()})
+}
+home()
+})();
+</script></html>
